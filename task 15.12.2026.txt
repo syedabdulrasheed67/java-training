@@ -1,0 +1,86 @@
+The Ancient Temple Staircase
+
+
+import java.util.Scanner;
+public class Main {
+static int countLamps(int n) {
+if (n == 0) {
+return 0;
+}
+return n + countLamps(n - 1);
+}
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+System.out.println(countLamps(n));
+}
+}
+
+
+The Auditorium Arrangement
+
+import java.util.Scanner;
+public class Main {
+static long countArrangements(int n) {
+if (n == 0 || n == 1) {
+return 1;
+}
+return n * countArrangements(n - 1);
+}
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+System.out.println(countArrangements(n));
+}
+}
+
+
+
+Armstrong Number or Not
+
+
+import java.util.Scanner;
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int temp = n;
+int sum = 0;
+int digits = String.valueOf(n).length();
+while (temp > 0) {
+int rem = temp % 10;
+sum += (int) Math.pow(rem, digits);
+temp = temp / 10;
+}
+if (sum == n) {
+System.out.println("Armstrong Number");
+} else {
+System.out.println("Not an Armstrong Number");
+}
+}
+}
+
+
+
+Palindrome Number Using Recursion
+
+
+import java.util.Scanner;
+public class Main {
+static int reverse(int n, int rev) {
+if (n == 0) {
+return rev;
+}
+return reverse(n / 10, rev * 10 + n % 10);
+}
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int result = reverse(n, 0);
+if (n == result) {
+System.out.println("Palindrome Number");
+} else {
+System.out.println("Not a Palindrome Number");
+}
+}
+}

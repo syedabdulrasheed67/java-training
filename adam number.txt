@@ -1,0 +1,23 @@
+import java.util.*;
+public class Adam {
+    public static int reverse(int n){
+        int rev=0;
+        while(n!=0){
+            rev=rev*10+(n%10);
+            n/=10;
+        }
+        return rev;
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int sq=num*num;
+        int r=reverse(num);
+        int sqr=r*r;
+        int r1=reverse(sqr);
+        if(r1==sq)
+            System.out.println("Adam number");
+        else
+            System.out.println("Not Adam number");
+    }
+}

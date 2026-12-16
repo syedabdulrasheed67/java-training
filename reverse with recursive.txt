@@ -1,0 +1,36 @@
+import java.util.Scanner;
+public class Reverse{
+    public static int re(int n,int r){
+        if(n==0){
+            return r;
+        }
+        return re(n/10,r*10+(n%10));
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num =sc.nextInt();
+        int rev=0;
+        System.out.println(re(num,rev));
+}
+}
+
+
+with argument with return:
+
+import java.util.Scanner;
+public class Reverse{
+    public static void re(int n,int r){
+        if(n==0){
+            System.out.println(r);
+            return ;
+        }
+        re(n/10,r*10+(n%10));
+        return ;
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num =sc.nextInt();
+        int rev=0;
+        re(num,rev);
+}
+}
