@@ -1,0 +1,111 @@
+2d array upper and lower value add seperate:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[][]=new int[n][n];
+        int usum=0;
+        int lsum=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                arr[i][j]=sc.nextInt();
+                if(i<j){
+                    usum+=arr[i][j];
+                }else if(i>j){
+                    lsum+=arr[i][j];
+                }
+            }
+        }
+        System.out.println(usum);
+        System.out.println(lsum);
+    }
+}
+o/p:
+3
+1 2 3 
+1 2 3 
+1 2 3 
+8
+4
+-------------------------------------------------------------------------------------------------------------------------
+2d array to inverse the number:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        int usum=0;
+        int lsum=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                arr[i][j]=sc.nextInt();
+                }
+            }
+        for(int j=0;j<m;j++){
+            for(int i=0;i<n;i++){
+                System.out.print(arr[i][j]+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+o/p:
+2 3
+1 2 3
+4 5 6
+1 4 
+2 5 
+3 6 
+-------------------------------------------------------------------------------------------------------------------------
+The Ocean Exploration Mission (Number of Islands)
+
+Concepts: 2D array traversal, DFS, BFS, recursion and connected components.
+
+import java.util.*;
+class Main {
+    static void process(int arr[][],int i,int j,int n,int m){
+        if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0){
+            return;
+        }
+        arr[i][j]=0;
+        process(arr,i-1,j,n,m);
+        process(arr,i+1,j,n,m);
+        process(arr,i,j-1,n,m);
+        process(arr,i,j+1,n,m);
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                arr[i][j]=sc.nextInt();
+            }
+        }
+        int c=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(arr[i][j]==1){
+                    c++;
+                    process(arr,i,j,n,m);
+                }
+            }
+        }
+        System.out.println(c);
+    }
+}
+o/p:
+4 5
+1 1 0 0 0
+1 1 0 0 0
+0 0 1 0 0
+0 0 0 1 1
+3
+-------------------------------------------------------------------------------------------------------------------------
+
