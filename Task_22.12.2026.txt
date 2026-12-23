@@ -1,0 +1,247 @@
+JAVA PROGRAMS FOR BEGINNERS
+
+Five beginner-friendly programs
+
+1. International Travel Expense Management System
+Concept: Method Overloading
+
+Program
+
+import java.util.Scanner;
+
+class Main {
+    double calculateExpense(int travel) {
+        return travel;
+    }
+
+    double calculateExpense(int travel, int hotel) {
+        return travel + hotel;
+    }
+
+    double calculateExpense(int travel, int hotel, int food) {
+        return travel + hotel + food;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Main obj = new Main();
+
+        System.out.print("Enter travel expense: ");
+        int travel = sc.nextInt();
+
+        System.out.print("Enter hotel expense: ");
+        int hotel = sc.nextInt();
+
+        System.out.print("Enter food expense: ");
+        int food = sc.nextInt();
+
+        double total = obj.calculateExpense(travel, hotel, food);
+
+        if (total >= 10000) {
+            total = total - (total * 0.10);
+        }
+
+        System.out.println("Final Expense: Rs." + total);
+    }
+}
+
+2. Automated Warehouse Stock Management System
+Concept: Method Overloading and Arrays
+
+Program
+
+class Warehouse {
+    int capacity = 1000;
+    int stock = 100;
+
+    void addStock(int quantity) {
+        checkStock(quantity);
+    }
+
+    void addStock(int a, int b) {
+        checkStock(a + b);
+    }
+
+    void addStock(int[] items) {
+        int total = 0;
+
+        for (int i = 0; i < items.length; i++) {
+            total += items[i];
+        }
+
+        checkStock(total);
+    }
+
+    void checkStock(int quantity) {
+        if (quantity >= 0 && (long) stock + quantity <= capacity) {
+            stock += quantity;
+            System.out.println("Stock Added Successfully");
+        } else {
+            System.out.println("Stock Rejected");
+        }
+
+        System.out.println("Current Stock: " + stock);
+    }
+
+    public static void main(String[] args) {
+        Warehouse w = new Warehouse();
+
+        w.addStock(100);
+        w.addStock(50, 100);
+
+        int[] items = {20, 30, 40};
+        w.addStock(items);
+    }
+}
+
+3. Professional Recruitment Evaluation System
+Concept: Classes and Method Overloading
+
+Program
+
+class Candidate {
+    String name;
+
+    Candidate(String name) {
+        this.name = name;
+    }
+
+    void evaluate(int technical) {
+        System.out.println("Technical Score: " + technical);
+        result(technical);
+    }
+
+    void evaluate(int technical, int communication) {
+        int total = technical + communication;
+        System.out.println("Total Score: " + total);
+        result(total / 2);
+    }
+
+    void evaluate(int technical, int communication, int practical) {
+        int average = (technical + communication + practical) / 3;
+        System.out.println("Average Score: " + average);
+        result(average);
+    }
+
+    void result(int score) {
+        if (score >= 50)
+            System.out.println("Selected");
+        else
+            System.out.println("Not Selected");
+    }
+
+    public static void main(String[] args) {
+        Candidate c = new Candidate("Arun");
+
+        System.out.println("Candidate: " + c.name);
+        c.evaluate(70);
+        c.evaluate(70, 80);
+        c.evaluate(70, 80, 90);
+    }
+}
+
+4. Intelligent Mobile Network Subscription System
+Concept: Constructor Overloading and Constructor Chaining
+
+Program
+
+class Mobile {
+    String name;
+    int data;
+    int minutes;
+
+    Mobile() {
+        this("Guest", 20, 100);
+    }
+
+    Mobile(String name) {
+        this(name, 20, 100);
+    }
+
+    Mobile(String name, int data, int minutes) {
+        this.name = name;
+        this.data = data;
+        this.minutes = minutes;
+    }
+
+    void display() {
+        int bill = 99 + (data * 10) + (minutes / 2);
+
+        System.out.println("Name: " + name);
+        System.out.println("Data: " + data + " GB");
+        System.out.println("Minutes: " + minutes);
+        System.out.println("Bill: Rs." + bill);
+    }
+
+    public static void main(String[] args) {
+        Mobile m = new Mobile();
+        m.display();
+
+        Mobile m2 = new Mobile("Arun", 30, 200);
+        m2.display();
+    }
+}
+
+5. Customized Computer Configuration System
+Concept: Constructor Overloading and Copy Constructor
+
+Program
+
+class Computer {
+    int ram;
+    int storage;
+    int graphics;
+
+    Computer() {
+        ram = 4;
+        storage = 256;
+        graphics = 2;
+    }
+
+    Computer(int r, int s, int g) {
+        ram = r;
+        storage = s;
+        graphics = g;
+    }
+
+    Computer(Computer c) {
+        ram = c.ram;
+        storage = c.storage;
+        graphics = c.graphics;
+    }
+
+    void display() {
+        int cost = 10000 + (ram * 500)
+                   + (storage * 20) + (graphics * 2000);
+
+        System.out.println("RAM: " + ram + " GB");
+        System.out.println("Storage: " + storage + " GB");
+        System.out.println("Graphics: " + graphics + " GB");
+        System.out.println("Total Cost: Rs." + cost);
+    }
+
+    public static void main(String[] args) {
+        Computer c1 = new Computer(8, 512, 4);
+
+        System.out.println("Original Computer:");
+        c1.display();
+
+        Computer c2 = new Computer(c1);
+
+        c2.ram = 16;
+        c2.storage = 1024;
+        c2.graphics = 8;
+
+        System.out.println("\\nUpgraded Computer:");
+        c2.display();
+    }
+}
+
+IMPORTANT NOTES
+
+1. Save and run each program separately. If the public class is named Main, save the file as Main.java.
+2. Program 1 gives a 10% discount when the total expense is Rs.10,000 or more.
+3. Program 2 accepts a delivery only when the resulting stock does not exceed warehouse capacity.
+4. Program 3 uses 50 as an example passing score. Change it if your question gives different recruitment criteria.
+5. Program 4 demonstrates the fixed charge and allowance charges. Extra usage charges can be added when actual usage is entered.
+6. Program 5 demonstrates copying an existing computer configuration and then upgrading the copied object.
