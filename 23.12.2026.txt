@@ -1,0 +1,419 @@
+constructor overloading:
+
+import java.util.*;
+class bank{
+    int bal;
+    public bank(){
+        bal=0;
+    }
+    public bank(int b){
+        bal=b;
+    }
+    public void print(){
+        System.out.println("balanc:"+bal);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int ch=sc.nextInt();
+        if(ch==1){
+            bank b1=new bank();
+            b1.print();
+        }
+        if(ch==2){
+           int b=sc.nextInt();
+            bank b2=new bank(b);
+            b2.print();
+        }
+    }
+}
+--------------------------------------------------
+The International Courier Booking System:
+
+import java.util.*;
+class CourierBooking{
+    int pa;
+    double we;
+    boolean ex;
+    double de;
+    public CourierBooking(int p,double w){
+        pa=p;
+        we=w;
+    }
+    public CourierBooking(int p,double w,boolean e){
+        pa=p;
+        we=w;
+        ex=e;
+    }
+    public CourierBooking(int p,double w,boolean e,double d){
+        pa=p;
+        we=w;
+        ex=e;
+        de=d;
+    }
+    double calculateCharge(){
+        double tot=we*40;
+        if(ex==true){
+            tot+=100;
+        }
+        if(de>0){
+            tot+=de*(2/100);
+        }
+        return tot;
+    }
+    void displayBooking(){
+        System.out.println(pa);
+        System.out.printf("%.2f%n",calculateCharge());
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int ch=sc.nextInt();
+        if(ch==1){
+            int p=sc.nextInt();
+            double w=sc.nextDouble();
+            CourierBooking cb=new CourierBooking(p,w);
+            cb.displayBooking();
+        }else if(ch==2){
+            int p=sc.nextInt();
+            double w=sc.nextDouble();
+            boolean e=sc.nextBoolean();
+            CourierBooking cb=new CourierBooking(p,w,e);
+            cb.displayBooking();
+        }else if(ch==3){
+            int p=sc.nextInt();
+            double w=sc.nextDouble();
+            boolean e=sc.nextBoolean();
+            double d=sc.nextDouble();
+            CourierBooking cb=new CourierBooking(p,w,e,d);
+            cb.displayBooking();
+        }
+    }
+}
+
+-------another method:
+
+import java.util.*;
+class Bank
+{
+int id=0,exp=0;
+double wei=0,val=0;
+Bank(int id,double wei)
+{
+this.id=id;
+this.wei=wei;
+}
+Bank(int id,double wei,int exp)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+}
+Bank(int id,double wei,int exp,double val)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+this.val=val;
+}
+public double calculate()
+{
+double res=0;
+res=wei*40;
+if(exp==1)
+res=res+100;
+if(val!=0)
+res=res+((val*2)/100);
+return res;
+}
+public void print()
+{
+System.out.print(id+" ");
+System.out.printf("%.2f\n",calculate());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int id1=sc.nextInt();
+double w1=sc.nextDouble();
+Bank b1=new Bank(id1,w1);
+b1.print();
+break;
+case 2:
+int id2=sc.nextInt();
+double w2=sc.nextDouble();
+int exp2=sc.nextInt();
+Bank b2=new Bank(id2,w2,exp2);
+b2.print();
+break;
+case 3:
+int id3=sc.nextInt();
+double w3=sc.nextDouble();
+int exp3=sc.nextInt();
+double val=sc.nextDouble();
+Bank b3=new Bank(id3,w3,exp3,val);
+b3.print();
+break;
+}
+}
+}
+----------------------------------------------
+single inheritense:
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+        rect r=new rect();
+        r.get(14);
+        r.print();
+        r.getrect(10,20);
+        r.display();
+    }
+}
+public class circle{
+    int rad=0;
+    public void get(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class rect extends circle{
+        int len,br;
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+        public void display(){
+            System.out.println(len*br);
+        }
+}
+
+-------------------------------------------------
+super keyword:
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+        rect r=new rect(14,10,20);
+        r.print();
+        r.display();
+    }
+}
+public class circle{
+    int rad=0;
+    public circle(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class rect extends circle{
+        int len,br;
+        public rect(int r,int l,int b){
+            super(r);
+            len=l;
+            br=b;
+        }
+        public void display(){
+            System.out.println(len*br);
+        }
+}
+
+---------------------------------------------------
+override :
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+        rect r=new rect(14,10,20);
+        r.print();
+    }
+}
+public class circle{
+    int rad=0;
+    public circle(int r){
+        rad=r;
+    }
+    public void print(){
+        System.out.println(3.14*rad*rad);
+    }
+}
+public class rect extends circle{
+        int len,br;
+        public rect(int r,int l,int b){
+            super(r);
+            len=l;
+            br=b;
+        }
+        public void print(){
+            super.print();
+            System.out.println(len*br);
+        }
+}
+------------------------------------------------
+final:
+
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Rect r1=new Rect(14,10,20);
+r1.print();
+}
+}
+public final class Circle
+{
+int rad=0;
+public Circle(int r)
+{
+rad=r;
+}
+public void print()
+{
+System.out.println(3.14*rad*rad);
+}
+}
+public class Rect extends Circle
+{
+int len,br;
+public Rect(int r,int l,int b)
+{
+super(r);
+len=l;
+br=b;
+}
+public void print()
+{
+super.print();
+System.out.println(len*br);
+}
+}
+-------------------------------------------------
+The Employee Transportation Allowance System:
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+      Scanner sc = new Scanner(System.in);
+      int id=sc.nextInt();
+      String name=sc.next();
+      double salary=sc.nextDouble();
+      int distance=sc.nextInt();
+      TransportEmployee t=new TransportEmployee(id,name,salary,distance);
+      t.displaySalaryDetails();
+    }
+}
+public class Employee{
+   int employeeId;
+   String employeeName;
+   double basicSalary;
+   public Employee(int id,String name,double salary){
+      employeeId=id;
+      employeeName=name;
+      basicSalary=salary;
+   }
+   public void displayEmployee(){
+         System.out.println(employeeId+" "+employeeName);
+   }
+}
+class TransportEmployee extends Employee{
+   int distance;
+   public TransportEmployee(int id,String name,double salary,int distance){
+      super(id,name,salary);
+      this.distance=distance;
+   }
+   double calculateAllowance(){
+      if(distance<=10)
+         return (basicSalary*5)/100;
+      else if(distance<=30)
+         return (basicSalary*10)/100;
+      else
+         return (basicSalary*15)/100;
+   }
+   double calculateFinalSalary(){
+      return basicSalary+calculateAllowance();
+   }
+   void displaySalaryDetails(){
+      displayEmployee();
+      System.out.printf("%.2f\n",calculateAllowance());
+      System.out.printf("%.2f\n",calculateFinalSalary());
+   }
+}
+----------------------------------------------------------------------------------
+The International Student Certification System:
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+      Scanner sc = new Scanner(System.in);
+      int registerNumber=sc.nextInt();
+      String studentName=sc.next();
+      int mark1=sc.nextInt();
+      int mark2=sc.nextInt();
+      int mark3=sc.nextInt();
+      Certification c=new Certification(registerNumber,studentName, mark1,mark2,mark3);
+      c.displayResult();
+    }
+}
+public class Student{
+   int registerNumber;
+   String studentName;
+   public Student(int rn,String sn){
+      registerNumber=rn;
+      studentName=sn;
+   }
+   public void displayStudent(){
+        System.out.println(registerNumber+ " " +studentName);
+    }
+}
+public class AcademicRecord extends Student{
+   int mark1;
+   int mark2;
+   int mark3;
+   public AcademicRecord(int rn,String sn,int m1,int m2,int m3){
+      super(rn,sn);
+      mark1=m1;
+      mark2=m2;
+      mark3=m3;
+   }
+   int calculateTotal(){
+      return mark1+mark2+mark3;
+   }
+   double calculateAverage(){
+      return calculateTotal()/3;
+   }
+}
+public class Certification extends AcademicRecord{
+   public Certification(int rn,String sn,int m1, int m2,int m3) {
+        super(rn,sn,m1,m2,m3);
+    }
+   public String determineCertificate() {
+        if (mark1<40 || mark2<40 || mark3<40) {
+            return "Not Eligible";
+        }
+        double avg=calculateAverage();
+        if (avg>=85) {
+            return "Gold";
+        } else if (avg>=70) {
+            return "Silver";
+        }else if(avg>=50) {
+            return "Bronze";
+        }else if(avg>=41){
+           return "Eligible";
+        }else{
+            return "Not Eligible";
+        }
+    }
+   public void displayResult(){
+        displayStudent();
+        System.out.println(calculateTotal());
+        System.out.printf("%.2f%n",calculateAverage());
+        System.out.println(determineCertificate());
+    }
+}
