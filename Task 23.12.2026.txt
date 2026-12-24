@@ -172,72 +172,77 @@ System.out.printf("%.2f\n",r.calculateFinalAmount());
 
 3. The Renewable Energy Monitoring System
 import java.util.*;
-abstract class PowerPlant{
-String plantName;
-public PowerPlant(String plantName){
-this.plantName=plantName;
+class PowerPlant {
+    String plantName;
+    public PowerPlant(String plantName) {
+        this.plantName = plantName;
+    }
+    double calculateEnergy() {
+        return 0.0;
+    }
+    public double calculateRevenue() {
+        return calculateEnergy() * 6.0;
+    }
+    public void displayReport() {
+        System.out.println(plantName);
+        System.out.printf("%.2f\n", calculateEnergy());
+        System.out.printf("%.2f\n", calculateRevenue());
+    }
 }
-abstract double calculateEnergy();
-public double calculateRevenue(){
-return calculateEnergy()*6.0;
+class SolarPlant extends PowerPlant {
+    double panels, powerPerPanel, sunlightHours;
+    public SolarPlant(String plantName, double panels, double powerPerPanel, double sunlightHours) {
+        super(plantName);
+        this.panels = panels;
+        this.powerPerPanel = powerPerPanel;
+        this.sunlightHours = sunlightHours;
+    }
+    @Override
+    double calculateEnergy() {
+        return panels * powerPerPanel * sunlightHours;
+    }
 }
-public void displayReport(){
-System.out.println(plantName);
-System.out.printf("%.2f\n",calculateEnergy());
-System.out.printf("%.2f\n",calculateRevenue());
+class WindPlant extends PowerPlant {
+    double turbines, powerPerTurbine, operatingHours;
+    public WindPlant(String plantName, double turbines, double powerPerTurbine, double operatingHours) {
+        super(plantName);
+        this.turbines = turbines;
+        this.powerPerTurbine = powerPerTurbine;
+        this.operatingHours = operatingHours;
+    }
+    @Override
+    double calculateEnergy() {
+        return turbines * powerPerTurbine * operatingHours * 0.40;
+    }
 }
+class HydroPlant extends PowerPlant {
+    double waterFlow, height, operatingHours;
+    public HydroPlant(String plantName, double waterFlow, double height, double operatingHours) {
+        super(plantName);
+        this.waterFlow = waterFlow;
+        this.height = height;
+        this.operatingHours = operatingHours;
+    }
+    @Override
+    double calculateEnergy() {
+        return waterFlow * height * 9.81 * 0.85 * operatingHours;
+    }
 }
-class SolarPlant extends PowerPlant{
-double panels,powerPerPanel,sunlightHours;
-public SolarPlant(String plantName,double panels,double powerPerPanel,double sunlightHours){
-super(plantName);
-this.panels=panels;
-this.powerPerPanel=powerPerPanel;
-this.sunlightHours=sunlightHours;
-}
-@Override
-double calculateEnergy(){
-return panels*powerPerPanel*sunlightHours;
-}
-}
-class WindPlant extends PowerPlant{
-double turbines,powerPerTurbine,operatingHours;
-public WindPlant(String plantName,double turbines,double powerPerTurbine,double operatingHours){
-super(plantName);
-this.turbines=turbines;
-this.powerPerTurbine=powerPerTurbine;
-this.operatingHours=operatingHours;
-}
-@Override
-double calculateEnergy(){
-return turbines*powerPerTurbine*operatingHours*0.40;
-}
-}
-class HydroPlant extends PowerPlant{
-double waterFlow,height,operatingHours;
-public HydroPlant(String plantName,double waterFlow,double height,double operatingHours){
-super(plantName);
-this.waterFlow=waterFlow;
-this.height=height;
-this.operatingHours=operatingHours;
-}
-@Override
-double calculateEnergy(){
-return waterFlow*height*9.81*0.85*operatingHours;
-}
-}
-public class Main{
-public static void main(String[]args){
-Scanner sc=new Scanner(System.in);
-int cat=sc.nextInt();
-String name=sc.next();
-double v1=sc.nextDouble();
-double v2=sc.nextDouble();
-double v3=sc.nextDouble();
-PowerPlant p;
-if(cat==1)p=new SolarPlant(name,v1,v2,v3);
-else if(cat==2)p=new WindPlant(name,v1,v2,v3);
-else p=new HydroPlant(name,v1,v2,v3);
-p.displayReport();
-}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int cat = sc.nextInt();
+        String name = sc.next();
+        double v1 = sc.nextDouble();
+        double v2 = sc.nextDouble();
+        double v3 = sc.nextDouble();
+        PowerPlant p;
+        if (cat == 1)
+            p = new SolarPlant(name, v1, v2, v3);
+        else if (cat == 2)
+            p = new WindPlant(name, v1, v2, v3);
+        else
+            p = new HydroPlant(name, v1, v2, v3);
+        p.displayReport();
+    }
 }
